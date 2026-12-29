@@ -151,6 +151,7 @@ describe('check', () => {
     expect(check([...good.filter((r) => r > 0), -1]).verdict).toBe('unknown');
     expect(check(good.map((r) => -r)).verdict).toBe('lost');
     expect(() => check([1, 1, 1, 1, 1])).toThrow('All results are the same.');
+    expect(() => check(Array(100).fill(0.1))).toThrow('All results are the same.');
     expect(() => check([1, 2])).toThrow(RangeError);
   });
   test('costs and the market are taken off', () => {

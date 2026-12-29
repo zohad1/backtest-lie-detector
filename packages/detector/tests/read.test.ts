@@ -73,6 +73,26 @@ describe('exports of programs', () => {
       results('Date,Return\n2024-01-04,4\n2024-01-03,3\n2024-01-02,-2\n2024-01-01,1').results,
     ).toEqual([1, -2, 3, 4]);
   });
+  test('days and months are not mixed up', () => {
+    const order = (...dates: string[]) =>
+      results(['Date,Return', ...dates.map((date, i) => `${date},${i ? i : -1}`)].join('\n'))
+        .results;
+    // 5 January to 13 February, although 05/01 could also be the first of May.
+    expect(order('05/01/2024', '20/01/2024', '01/02/2024', '02/02/2024')).toEqual([-1, 1, 2, 3]);
+    expect(order('02.02.2024', '01.02.2024', '20.01.2024', '05.01.2024')).toEqual([3, 2, 1, -1]);
+    expect(order('02/20/2024', '02/01/2024', '01/20/2024', '01/05/2024')).toEqual([3, 2, 1, -1]);
+    expect(order('05/01/2024', '04/01/2024', '03/01/2024', '02/01/2024')).toEqual([-1, 1, 2, 3]);
+  });
+  test('names of columns that look like numbers or dates', () => {
+    const lines = ['1,-2,3,-4,5', '-1,2,-3,4,-5', '1,2,3,4,5', '2,2,2,2,2'];
+    const file = (names: string) =>
+      read([names, ...lines.map((line, i) => `2024-01-0${i + 1},${line}`)].join('\n'));
+    expect(file('Date,2 and 40 days,3 and 40 days,a,b,c')).toMatchObject({
+      names: ['2 and 40 days', '3 and 40 days', 'a', 'b', 'c'],
+    });
+    expect(file('Date,10,20,30,40,50')).toMatchObject({ names: ['10', '20', '30', '40', '50'] });
+    expect(results('Result\n12 EUR\n-3 EUR\n4 EUR\n5 EUR').results).toEqual([12, -3, 4, 5]);
+  });
   test('a market beside it', () => {
     const daily =
       'Date,Return,Benchmark return\n2024-01-01,1,2\n2024-01-02,-1,\n2024-01-03,2,1\n2024-01-04,3,-1\n2024-01-05,3,0';
