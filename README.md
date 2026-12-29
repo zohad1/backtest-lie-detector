@@ -2,6 +2,8 @@
 
 **Skill, or a lucky coin?** Upload a trading record or a backtest, and find out whether luck is enough to explain it.
 
+**[Open backtest-lie-detector.vercel.app](https://backtest-lie-detector.vercel.app)**
+
 [![CI](https://github.com/zohad1/backtest-lie-detector/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/backtest-lie-detector/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-c8201a)](LICENSE)
 
