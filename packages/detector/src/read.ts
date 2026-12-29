@@ -59,7 +59,23 @@ export function toNumber(text: string, comma: ',' | '.'): number | undefined {
   return isNegative ? -Number(clean) : Number(clean);
 }
 
-const DATE = /^\d{4}[-/.]\d{1,2}|^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|^\d{1,2}[ -][a-z]{3}/i;
+const DATE =
+  /^\d{4}[-/.]\d{1,2}|^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}|^\d{1,2}[ -](jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
+
+/** True if the last date comes first. 05/01/2024 has two meanings, so the other dates decide. */
+function isNewestFirst(dates: string[]): boolean {
+  const parts = dates.map((date) => date.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})(.*)$/));
+  const isDayFirst = parts.some((part) => Number(part?.[1]) > 12);
+  const isMonthFirst = parts.some((part) => Number(part?.[2]) > 12);
+  const time = (i: number) => {
+    const part = parts.at(i);
+    if (!part) return Date.parse(dates.at(i) ?? '');
+    if (isDayFirst === isMonthFirst) return Number.NaN;
+    const [, a, b, year, rest] = part;
+    return Date.parse(isDayFirst ? `${b}/${a}/${year}${rest}` : `${a}/${b}/${year}${rest}`);
+  };
+  return time(0) > time(-1);
+}
 
 function table(text: string) {
   const lines = text
@@ -97,9 +113,12 @@ function table(text: string) {
 
   const width = Math.max(...sample.map((row) => cells(row, delimiter).length));
   const first = parts[0] ?? [];
+  const isValue = (cell = '') => DATE.test(cell) || number(cell) !== undefined;
+  // Settings can be numbers too: "Date, 10, 20". Then the line below shows that Date is a name.
   const hasNames =
     first.some((cell) => cell !== '') &&
-    first.every((cell) => number(cell) === undefined && !DATE.test(cell));
+    (!first.some(isValue) ||
+      first.some((cell, i) => cell && !isValue(cell) && isValue(parts[1]?.[i])));
   const names = Array.from(
     { length: score(delimiter) ? width : 1 },
     (_, i) => (hasNames && first[i]) || `Column ${i + 1}`,
@@ -131,10 +150,7 @@ export function read(
   const dated = names.findIndex(
     (_, i) => rows.length > 1 && rows.every((r) => DATE.test(r[i] ?? '')),
   );
-  if (dated >= 0) {
-    const time = (row: string[] | undefined) => Date.parse(row?.[dated] ?? '');
-    if (time(rows[0]) > time(rows.at(-1))) rows = rows.toReversed();
-  }
+  if (dated >= 0 && isNewestFirst(rows.map((row) => row[dated] ?? ''))) rows = rows.toReversed();
 
   const columns = names.map((name, i) => ({
     name,

@@ -92,7 +92,8 @@ export function check(results: readonly number[], settings: Settings = {}): Repo
   const net = netOf(results, settings);
   if (net.length < 4) throw new RangeError('At least four results are needed.');
   const shape = shapeOf(net);
-  if (!(shape.sharpe ** 2 >= 0) || !Number.isFinite(shape.sharpe))
+  // Rounding can make equal numbers look a little different, so they are compared directly.
+  if (net.every((r) => r === net[0]) || !Number.isFinite(shape.sharpe))
     throw new RangeError('All results are the same.');
   const total = sum(net);
   const won = net.filter((r) => r > 0);
