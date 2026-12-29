@@ -1,0 +1,60 @@
+.dial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 20px;
+  align-items: end;
+}
+
+.dial label {
+  font-size: 1.1em;
+  line-height: 1.25;
+}
+
+.dial output {
+  font-family: var(--display);
+  font-size: 44px;
+  font-variation-settings: "wdth" 80;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.dial input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: center / 100% 8px no-repeat;
+}
+
+.dial input::-webkit-slider-thumb {
+  width: 34px;
+  height: 46px;
+  appearance: none;
+  background: linear-gradient(90deg, transparent 15px, var(--red) 15px 19px, transparent 19px) #fff;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #0008;
+}
+
+.dial input::-moz-range-thumb {
+  width: 34px;
+  height: 46px;
+  background: linear-gradient(90deg, transparent 15px, var(--red) 15px 19px, transparent 19px) #fff;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #0008;
+}
+
+.ends {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.red {
+  color: #ffaca3;
+}

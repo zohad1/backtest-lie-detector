@@ -1,0 +1,103 @@
+@import "@fontsource-variable/martian-grotesk/standard.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/600.css";
+
+/* The paper of a chart recorder, and the enamelled machine that it runs through. */
+:root {
+  --paper: #e4eee6;
+  --line: #c3d8c9;
+  --line-strong: #a5c4af;
+  --ink: #13241d;
+  --faint: #47604f;
+  --red: #c8201a;
+  --machine: #16382d;
+  --machine-light: #1f4a3c;
+  --machine-edge: #0c241c;
+  --brass: #e8c065;
+  --display: "Martian Grotesk Variable", sans-serif;
+  color-scheme: light;
+  font:
+    19px / 1.5 "Barlow",
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+pre,
+ul,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 80;
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.quiet {
+  min-height: 44px;
+  padding: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  border: 0;
+}
+
+@media (max-width: 560px) {
+  :root {
+    font-size: 18px;
+  }
+}

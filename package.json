@@ -1,6 +1,6 @@
 {
   "name": "backtest-lie-detector",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Upload a trading record or a backtest and find out whether luck is enough to explain it",
   "license": "MIT",
